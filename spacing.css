@@ -1,0 +1,194 @@
+/* One role, one rhythm. Distances between sections use margin-top only. */
+:root {
+ --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+ --space-5:20px; --space-6:24px; --space-8:32px; --space-10:40px;
+ --space-12:48px; --space-16:64px; --space-20:80px; --space-24:96px;
+ --space-30:120px; --space-36:144px;
+ --layout-container-max:1280px; --layout-gutter:var(--space-8);
+ --layout-section-gap:var(--space-30); --layout-block-gap:var(--space-16);
+ --group-gap:var(--space-8); --related-gap:var(--space-4);
+ --heading-h1-gap:var(--space-6); --heading-h2-gap:var(--space-4);
+ --heading-h3-gap:var(--space-3); --heading-h4-gap:var(--space-2);
+ --section-content-gap:var(--space-12); --paragraph-gap:var(--space-4);
+ --card-grid-gap:var(--space-6); --card-padding:var(--space-6);
+ --card-image-gap:var(--space-6); --card-description-gap:var(--space-3);
+ --card-tags-gap:var(--space-4); --gallery-gap:var(--space-6);
+ --caption-gap:var(--space-3); --cta-gap:var(--space-8);
+ --hero-top-gap:var(--space-24); --hero-visual-gap:var(--space-16);
+ --case-meta-gap:var(--space-8); --case-meta-item-gap:var(--space-6);
+ --case-intro-image-gap:var(--space-16); --text-image-gap:var(--space-8);
+ --next-case-gap:var(--space-24); --button-x:var(--space-6); --button-y:var(--space-3);
+}
+@media (min-width:1440px) { :root { --layout-gutter:var(--space-20); } }
+@media (min-width:768px) and (max-width:1023px) {
+ :root { --layout-section-gap:var(--space-20); --layout-block-gap:var(--space-12);
+ --heading-h1-gap:var(--space-5); --section-content-gap:var(--space-8); --card-grid-gap:var(--space-5); }
+}
+@media (max-width:767px) {
+ :root { --layout-gutter:var(--space-5); --layout-section-gap:var(--space-16);
+ --layout-block-gap:var(--space-10); --group-gap:var(--space-6); --related-gap:var(--space-3);
+ --heading-h1-gap:var(--space-4); --heading-h2-gap:var(--space-3);
+ --heading-h3-gap:var(--space-2); --heading-h4-gap:var(--space-2);
+ --section-content-gap:var(--space-6); --paragraph-gap:var(--space-3);
+ --card-grid-gap:var(--space-4); --card-padding:var(--space-4);
+ --card-image-gap:var(--space-4); --card-description-gap:var(--space-2);
+ --card-tags-gap:var(--space-3); --gallery-gap:var(--space-4);
+ --caption-gap:var(--space-2); --cta-gap:var(--space-6);
+ --hero-top-gap:var(--space-12); --hero-visual-gap:var(--space-8);
+ --case-meta-gap:var(--space-6); --case-meta-item-gap:var(--space-4);
+ --case-intro-image-gap:var(--space-8); --text-image-gap:var(--space-6);
+ --next-case-gap:var(--space-16); --button-x:var(--space-5); --button-y:14px; }
+}
+:root body .shell { width:min(var(--layout-container-max),calc(100% - 2 * var(--layout-gutter))); margin-inline:auto; }
+/* Text groups: remove browser margins; spacing belongs to the relationship. */
+#main :is(h1,h2,h3,h4,p,figure,dl,dd), #contact :is(h2,p) { margin-block:0; }
+#main h1 + p { margin-top:var(--heading-h1-gap); }
+#main h2 + p { margin-top:var(--heading-h2-gap); }
+#main h3 + p { margin-top:var(--heading-h3-gap); }
+#main h4 + p { margin-top:var(--heading-h4-gap); }
+#main p + p { margin-top:var(--paragraph-gap); }
+#main :is(p,div) > .button { margin-top:var(--cta-gap); }
+:root body .button, #main .hero-contact-link { padding:var(--button-y) var(--button-x); gap:var(--space-2); min-height:44px; }
+/* Shared page and section containers. No paired top/bottom padding. */
+#main > :is(.featured-work,.about,.case-list), #main > .next-case { padding-block:0; }
+#main > :is(.featured-work,.about), #contact { margin-top:var(--layout-section-gap); }
+#main > .catalog-header, #main > .case-header { padding-block:var(--hero-top-gap) 0; }
+#main .catalog-header + .case-list { margin-top:var(--section-content-gap); }
+#main .case-breadcrumb, #main .catalog-breadcrumb { margin:0 0 var(--group-gap); }
+#main .case-header > .section-label { display:block; margin:0 0 var(--related-gap); }
+#main .section-heading { margin:0 0 var(--section-content-gap); gap:var(--card-grid-gap); }
+/* Home portrait is an explicitly retained image-first mobile hero variant. */
+#main .portrait-hero { padding-block:var(--hero-top-gap) 0; }
+#main .hero-body { padding-block:var(--group-gap); column-gap:var(--hero-visual-gap); row-gap:var(--hero-visual-gap); }
+#main .hero-copy h1 { margin:0; }
+#main .hero-copy .word-help { margin:var(--heading-h1-gap) 0 0; }
+#main .hero-copy .hero-description { margin:var(--paragraph-gap) 0 0; }
+#main .hero-primary-actions { margin-top:var(--cta-gap); gap:var(--space-3); }
+#main .hero-primary-actions .button, #main .hero-primary-actions .hero-contact-link { margin:0; }
+#main .hero-secondary-actions { margin:var(--group-gap) 0 0; gap:var(--space-6); }
+#main .hero-foot { margin-top:var(--group-gap); padding-block:var(--space-6); }
+/* Identical project cards on home and catalog. */
+#main .case-list .project-grid { display:grid; gap:var(--card-grid-gap); }
+#main .case-list .project { margin:0; }
+#main .case-list .project-link { padding:var(--card-padding); gap:0; }
+#main .case-list .project-top { margin:0 0 var(--related-gap); padding:0; gap:var(--space-4); }
+#main .case-list .project-title { margin-top:var(--card-image-gap); gap:0; }
+#main .case-list .project-description { margin-top:var(--card-description-gap); }
+#main .case-list .project-link > .project-role { display:block; margin-top:var(--card-tags-gap); padding-left:var(--space-2); border-left:2px solid currentColor; color:inherit; }
+#main .all-projects-cta { margin-top:var(--layout-block-gap); padding:var(--group-gap); gap:var(--group-gap); }
+#main .all-projects-copy p { margin-top:var(--heading-h2-gap); }
+#main .all-projects-actions { gap:var(--space-3); }
+/* Case introduction and section rhythm. Split copy remains a named desktop composition. */
+#main .case-header + section { display:flow-root; }
+#main .case-meta { margin-top:var(--case-meta-gap); padding-block:var(--space-6); gap:var(--case-meta-item-gap); }
+#main .case-meta dt { margin-bottom:var(--space-2); }
+#main .case-header > .case-figure { margin-top:var(--case-intro-image-gap); }
+#main .case-header + section > .case-meta + :is(.case-figure,.case-story,.handoff-rail,.case-note),
+#main .case-header + section > :is(.case-story,.case-figure,.metrics-gallery):first-child { margin-top:var(--case-intro-image-gap); }
+#main .case-story { padding:0; margin-top:var(--layout-section-gap); column-gap:var(--group-gap); row-gap:var(--heading-h2-gap); }
+#main .case-story > div > p:first-child { margin-top:0; }
+#main .case-story > div > p:last-child { margin-bottom:0; }
+#main .case-story + :is(.case-figure,.auchan-detail-grid,.article-flow,.school-path,.school-responsive,.merch-gallery),
+#main .school-path + .case-figure { margin-top:var(--text-image-gap); }
+#main .case-figure { padding:var(--card-padding); margin-inline:0; margin-bottom:0; }
+#main .case-figure + .case-figure { margin-top:var(--gallery-gap); }
+#main .case-figure figcaption { padding:0; margin-top:var(--caption-gap); gap:var(--space-4); }
+#main :is(.article-screen-grid,.article-detail-grid,.auchan-detail-grid,.metrics-grid,.merch-gallery,.original-art-grid) { gap:var(--gallery-gap); }
+#main .article-detail-grid, #main .article-screen-grid { margin-top:var(--text-image-gap); }
+#main .auchan-detail-grid + .case-figure { margin-top:var(--gallery-gap); }
+#main .school-responsive { margin-top:var(--layout-block-gap); padding:0; gap:var(--text-image-gap); }
+#main .school-path { padding:var(--card-padding); gap:var(--card-grid-gap); }
+#main .school-path h3 { margin-top:var(--space-2); }
+#main .metrics-gallery { padding:0; }
+#main .metrics-intro { margin:0 0 var(--section-content-gap); }
+#main .metric-scene { padding:var(--card-padding); margin:0; }
+#main .metric-heading { margin-bottom:var(--text-image-gap); }
+#main .metric-heading h2 { margin-top:var(--space-2); }
+#main .metric-scene figcaption { margin-top:var(--caption-gap); padding:0; }
+#main .process-list { margin:var(--layout-block-gap) 0 0; padding:0; }
+#main .process-list li { padding:var(--layout-block-gap) 0; gap:var(--group-gap); }
+#main .process-list li:first-child { padding-top:0; }
+#main .process-list + .case-figure { margin-top:var(--text-image-gap); }
+#main .handoff-rail { margin-top:var(--group-gap); gap:var(--card-grid-gap); }
+#main .original-art { margin-top:var(--space-6); }
+#main .original-art-grid { margin-top:var(--space-6); }
+#main .next-case { margin-top:var(--next-case-gap); padding-top:var(--group-gap); padding-bottom:0; }
+#main .next-case > a { margin-top:var(--related-gap); gap:var(--group-gap); }
+/* Experience, certificates, contacts and footer. */
+#main .about-grid { gap:var(--hero-visual-gap); }
+#main .about-profile { gap:var(--layout-block-gap); }
+#main .about-intro { padding:var(--card-padding); }
+#main .about-mark { margin-bottom:var(--group-gap); }
+#main .about-intro p { margin-bottom:0; }
+#main .about-intro .text-link { margin-top:var(--cta-gap); }
+#main .certificates h3 { margin-bottom:var(--section-content-gap); }
+#main .certificate-grid { gap:var(--card-grid-gap); }
+#main .certificate-card figcaption { margin-top:var(--caption-gap); gap:var(--space-1); }
+#main .job { padding-block:var(--group-gap); }
+#main .job:first-child { padding-top:var(--group-gap); }
+#main .job h3 { margin-top:var(--space-2); }
+#main .job h3 span { margin-top:var(--space-2); }
+#main .job h3 + p { margin-top:var(--heading-h3-gap); }
+#main .job-process { margin-top:var(--paragraph-gap); padding-left:var(--space-6); }
+#main .job-process li + li { margin-top:var(--space-2); }
+#main .skills { margin-top:var(--layout-block-gap); padding-top:var(--group-gap); gap:var(--space-4) var(--group-gap); }
+#contact { padding-block:0; }
+#contact .contact-intro { margin-bottom:var(--group-gap); gap:var(--card-grid-gap); }
+#contact .contact-panel { padding:var(--group-gap); gap:var(--hero-visual-gap); }
+#contact .contact-star { margin-bottom:var(--group-gap); }
+#contact .contact-links { gap:var(--space-4); }
+#contact .contact-links a { padding-block:var(--space-4); gap:var(--space-2); min-height:44px; }
+#contact .contact-foot, :root body .footer { padding-block:var(--space-6); gap:var(--space-6); }
+@media (max-width:1023px) {
+ #main .case-story { grid-template-columns:minmax(0,1fr); }
+ #main .case-story > h2 { max-width:none; }
+ #main .case-list .project-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:767px) {
+ #main .hero-body { grid-template-columns:minmax(0,1fr); }
+ #main .hero-copy { display:flex; flex-direction:column; }
+ #main .hero-description { order:1; }
+ #main .hero-primary-actions { order:2; }
+ #main .hero-secondary-actions { order:3; }
+ #main .hero-portrait { margin:0; }
+ #main .case-meta { grid-template-columns:minmax(0,1fr); }
+ #main .school-responsive { grid-template-columns:minmax(0,1fr); }
+ #main .about-grid { grid-template-columns:minmax(0,1fr); }
+ #contact .contact-panel { grid-template-columns:minmax(0,1fr); }
+}
+#main .all-projects-copy h3 + p { margin-top:var(--heading-h3-gap); }
+#main .metrics-intro { display:block; }
+#main .metrics-intro h2 { margin-top:var(--related-gap); }
+@media (max-width:1023px) {
+ #main .hero-body { grid-template-columns:minmax(0,1fr); }
+ #main .hero-copy { display:flex; flex-direction:column; grid-row:auto; }
+ #main .hero-copy > * { grid-row:auto; }
+ #main .hero-description { order:1; }
+ #main .hero-primary-actions { order:2; }
+ #main .hero-secondary-actions { order:3; }
+ #main .hero-portrait { grid-row:1; }
+}
+#main .article-flow { padding:0; }
+#main .article-flow > .article-screen-grid:first-child { margin-top:0; }
+#main .article-flow h3 { min-height:0; margin-bottom:var(--text-image-gap); }
+#main .article-flow h3 > span { margin-bottom:var(--space-2); }
+#main .article-flow figcaption { min-height:0; }
+#main .metric-heading { min-height:0; }
+#main .metric-heading h3 { margin-block:var(--space-2) 0; }
+#main .school-path { margin-bottom:0; }
+#main .school-path span { margin-bottom:var(--space-2); }
+#main .handoff-rail { padding-block:var(--group-gap); }
+#main .handoff-rail li { padding-right:var(--space-4); }
+#main .handoff-rail li > span { margin-bottom:var(--space-2); }
+:root body .header nav { gap:var(--space-6); }
+:root body button:not(.hero-word):not(.image-button),
+:root body .header nav a { min-height:44px; }
+:root body .header nav a { display:inline-flex; align-items:center; }
+@media (max-width:767px) { :root body .header nav { gap:var(--space-3); } }
+/* Process entries are groups, not independently padded sections. */
+#main .process-list { display:grid; gap:var(--layout-block-gap); }
+#main .process-list li { padding:0; border-bottom:0; }
+#main .all-projects-actions > .button { margin:0; }
+#main .job p + :is(h3,h4) { margin-top:var(--group-gap); }
+#main .case-meta + .metrics-gallery { margin-top:var(--case-intro-image-gap); }
+#main .case-figure + a.text-link { margin-top:var(--cta-gap); }
